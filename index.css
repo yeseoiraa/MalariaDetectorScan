@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Design tokens diambil dari Figma */
+@theme {
+  --color-page: #e6ece0;
+  --color-nav: #ddf4d1;
+  --color-brand: #69a933;
+  --color-brand-dark: #426b1f;
+  --color-ink: #1a3801;
+  --color-muted: #687060;
+  --color-dropzone: #f0ffdd;
+  --color-danger: #d24040;
+  --color-bar: #aac295;
+  --color-step-off: #c3c7bf;
+  --color-section: #f4f6f2;
+  --color-card: #fefbfb;
+  --color-warn: #b7791f;
+
+  --font-body: "ABeeZee", sans-serif;
+  --font-display: "Monomaniac One", sans-serif;
+  --font-ui: "Inter", sans-serif;
+  --font-slab: "Alfa Slab One", serif;
+  --font-black: "Archivo Black", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-page font-body text-black;
+  margin: 0;
+}
+
+/* efek scan saat gambar diproses */
+@keyframes scan {
+  0%   { top: 0; }
+  50%  { top: calc(100% - 4px); }
+  100% { top: 0; }
+}
+.animate-scan {
+  animation: scan 1.8s ease-in-out infinite;
+}
