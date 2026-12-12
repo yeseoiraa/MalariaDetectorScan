@@ -120,7 +120,7 @@ Setelah mengubah `.env`, **restart** server dev. Build produksi memakai `.env.pr
 
 ## Kontrak API
 
-`POST /predict` (multipart, field `file`, JPG/PNG, maks 5 MB)
+`POST /predict` (multipart, field `file`, JPG/PNG, maks 4 MB)
 
 ```json
 {
