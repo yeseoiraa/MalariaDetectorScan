@@ -1,6 +1,8 @@
+
 fastapi
 uvicorn
 numpy
 pillow
 python-multipart
 ai-edge-litert
+
