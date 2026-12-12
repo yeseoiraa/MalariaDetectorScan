@@ -18,7 +18,7 @@ from backend.preprocessing import preprocess_image
 
 logging.basicConfig(level=logging.INFO)
 
-MAX_SIZE_MB = 5  # samakan dengan src/utils/validateFile.js
+MAX_SIZE_MB = 4  # samakan dengan src/utils/validateFile.js
 DISCLAIMER = "Hasil prediksi merupakan eksperimen machine learning dan bukan diagnosis medis."
 
 # Pisahkan dengan koma. Tambahkan domain frontend saat deploy, mis.:
