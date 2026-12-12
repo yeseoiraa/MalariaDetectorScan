@@ -29,7 +29,7 @@ export default function UploadDropzone({ onFile }) {
         <UploadIcon />
       </span>
       <p className="text-xl">Tarik gambar ke sini atau klik untuk memilih</p>
-      <p className="text-base text-muted">JPG atau PNG, maksimal 4 MB</p>
+      <p className="text-base text-muted">JPG atau PNG, maksimal 5 MB</p>
 
       <input
         ref={inputRef}

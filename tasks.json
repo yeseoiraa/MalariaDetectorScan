@@ -1,0 +1,44 @@
+{
+  // Tekan Ctrl+Shift+B (Mac: Cmd+Shift+B) -> "Jalankan Semua" untuk menyalakan backend + frontend sekaligus.
+  // Syarat: pilih Python interpreter dulu (Ctrl+Shift+P -> "Python: Select Interpreter" -> .venv).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend (FastAPI)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m uvicorn backend.main:app --reload --port 8000",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "malaria" },
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Started server process|Will watch for changes",
+          "endsPattern": "Application startup complete"
+        }
+      }
+    },
+    {
+      "label": "Frontend (Vite)",
+      "type": "shell",
+      "command": "npm run dev:web",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "malaria" },
+      "problemMatcher": {
+        "pattern": { "regexp": "^$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "VITE v",
+          "endsPattern": "Local:"
+        }
+      }
+    },
+    {
+      "label": "Jalankan Semua",
+      "dependsOn": ["Backend (FastAPI)", "Frontend (Vite)"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

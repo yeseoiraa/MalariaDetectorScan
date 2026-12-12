@@ -20,9 +20,7 @@ import numpy as np
 log = logging.getLogger("malaria.model")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-# Di Vercel tidak ada TensorFlow, jadi otomatis pakai versi .tflite
-_DEFAULT_MODEL = "best_malaria_model.tflite" if os.getenv("VERCEL") else "best_malaria_model.keras"
-MODEL_PATH = Path(os.getenv("MODEL_PATH", BASE_DIR / _DEFAULT_MODEL))
+MODEL_PATH = Path(os.getenv("MODEL_PATH", BASE_DIR / "best_malaria_model.keras"))
 SIGMOID_ONE_IS = os.getenv("SIGMOID_ONE_IS", "Parasitized").strip().capitalize()
 RESCALE = os.getenv("RESCALE", "auto").strip().lower()
 

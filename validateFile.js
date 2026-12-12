@@ -1,5 +1,5 @@
 export const ACCEPTED_TYPES = ['image/jpeg', 'image/png']
-export const MAX_SIZE_MB = 4
+export const MAX_SIZE_MB = 5
 
 // Mengembalikan pesan error (string) atau null kalau valid.
 // Samakan batasannya dengan backend.

@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Design tokens: hijau dari Figma, teks digelapkan supaya lebih mudah dibaca */
+@theme {
+  --color-page: #f3f6ef;
+  --color-surface: #ffffff;
+  --color-nav: #ddf4d1;
+  --color-brand: #4f8a22;
+  --color-brand-light: #69a933;
+  --color-brand-dark: #2f5212;
+  --color-ink: #1a3801;
+  --color-muted: #4f5a46;
+  --color-line: #d5dfcb;
+  --color-dropzone: #f0ffdd;
+  --color-danger: #b42323;
+  --color-danger-soft: #fdecec;
+  --color-warn: #8a5a10;
+  --color-warn-soft: #fdf3e0;
+
+  --font-body: "ABeeZee", sans-serif;
+  --font-display: "Monomaniac One", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-page font-body text-ink;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-light);
+  outline-offset: 3px;
+}
+
+/* efek scan saat gambar diproses */
+@keyframes scan {
+  0%   { top: 0; }
+  50%  { top: calc(100% - 4px); }
+  100% { top: 0; }
+}
+.animate-scan {
+  animation: scan 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-scan { animation: none; top: 50%; }
+}
