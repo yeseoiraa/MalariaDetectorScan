@@ -1,0 +1,11 @@
+# frontend
+node_modules
+dist
+.env
+.env.local
+
+# backend
+__pycache__/
+*.pyc
+.venv/
+venv/
