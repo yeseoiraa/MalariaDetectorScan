@@ -15,4 +15,5 @@ COPY backend ./backend
 COPY best_malaria_model.tflite .
 COPY --from=web /app/dist ./dist
 ENV MODEL_PATH=/app/best_malaria_model.tflite
-CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-10000}"]
+EXPOSE 7860
+CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-7860}"]
